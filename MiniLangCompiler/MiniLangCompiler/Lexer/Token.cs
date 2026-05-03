@@ -2,10 +2,6 @@ using System;
 
 namespace MiniLangCompiler.Lexer
 {
-    /// <summary>
-    /// Represents a token produced by the Scanner.
-    /// Immutable value object containing type, original lexeme, optional semantic value and source position.
-    /// </summary>
     public class Token
     {
         public TokenType Type { get; }
@@ -21,11 +17,6 @@ namespace MiniLangCompiler.Lexer
             Line = line;
             Column = column;
             Value = value;
-        }
-
-        public Token WithValue(object value)
-        {
-            return new Token(Type, Lexeme, Line, Column, value);
         }
 
         public override string ToString()

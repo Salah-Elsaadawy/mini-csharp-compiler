@@ -56,13 +56,13 @@ namespace MiniLangCompiler
             this.lblSource.AutoSize = true;
             this.lblSource.Location = new System.Drawing.Point(12, 9);
             this.lblSource.Name = "lblSource";
-            this.lblSource.Size = new System.Drawing.Size(95, 16);
+            this.lblSource.Size = new System.Drawing.Size(94, 20);
             this.lblSource.TabIndex = 0;
             this.lblSource.Text = "Source code:";
             // 
             // txtSource
             // 
-            this.txtSource.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            this.txtSource.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtSource.Font = new System.Drawing.Font("Consolas", 10F);
             this.txtSource.Location = new System.Drawing.Point(12, 28);
@@ -86,24 +86,24 @@ namespace MiniLangCompiler
             // 
             // splitRoot
             // 
-            this.splitRoot.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
+            this.splitRoot.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.splitRoot.FixedPanel = System.Windows.Forms.FixedPanel.Panel2;
             this.splitRoot.Location = new System.Drawing.Point(12, 192);
             this.splitRoot.Name = "splitRoot";
             this.splitRoot.Orientation = System.Windows.Forms.Orientation.Horizontal;
-            this.splitRoot.Panel1MinSize = 120;
-            this.splitRoot.Panel2MinSize = 100;
             // 
             // splitRoot.Panel1
             // 
             this.splitRoot.Panel1.Controls.Add(this.splitLex);
+            this.splitRoot.Panel1MinSize = 120;
             // 
             // splitRoot.Panel2
             // 
             this.splitRoot.Panel2.Controls.Add(this.lblParseResult);
             this.splitRoot.Panel2.Controls.Add(this.rtbParseResult);
+            this.splitRoot.Panel2MinSize = 100;
             this.splitRoot.Size = new System.Drawing.Size(976, 406);
             this.splitRoot.SplitterDistance = 260;
             this.splitRoot.TabIndex = 3;
@@ -113,12 +113,12 @@ namespace MiniLangCompiler
             this.splitLex.Dock = System.Windows.Forms.DockStyle.Fill;
             this.splitLex.Location = new System.Drawing.Point(0, 0);
             this.splitLex.Name = "splitLex";
-            this.splitLex.Panel1MinSize = 200;
             // 
             // splitLex.Panel1
             // 
             this.splitLex.Panel1.Controls.Add(this.lblLexical);
             this.splitLex.Panel1.Controls.Add(this.dgvTokens);
+            this.splitLex.Panel1MinSize = 200;
             // 
             // splitLex.Panel2
             // 
@@ -135,7 +135,7 @@ namespace MiniLangCompiler
             this.lblLexical.Location = new System.Drawing.Point(0, 0);
             this.lblLexical.Name = "lblLexical";
             this.lblLexical.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
-            this.lblLexical.Size = new System.Drawing.Size(95, 32);
+            this.lblLexical.Size = new System.Drawing.Size(92, 28);
             this.lblLexical.TabIndex = 0;
             this.lblLexical.Text = "Lexical table";
             // 
@@ -145,10 +145,12 @@ namespace MiniLangCompiler
             this.dgvTokens.AllowUserToDeleteRows = false;
             this.dgvTokens.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvTokens.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvTokens.Location = new System.Drawing.Point(0, 32);
+            this.dgvTokens.Location = new System.Drawing.Point(0, 0);
             this.dgvTokens.Name = "dgvTokens";
             this.dgvTokens.ReadOnly = true;
             this.dgvTokens.RowHeadersVisible = false;
+            this.dgvTokens.RowHeadersWidth = 51;
+            this.dgvTokens.Size = new System.Drawing.Size(520, 260);
             this.dgvTokens.TabIndex = 1;
             // 
             // lblParseTree
@@ -158,7 +160,7 @@ namespace MiniLangCompiler
             this.lblParseTree.Location = new System.Drawing.Point(0, 0);
             this.lblParseTree.Name = "lblParseTree";
             this.lblParseTree.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
-            this.lblParseTree.Size = new System.Drawing.Size(74, 32);
+            this.lblParseTree.Size = new System.Drawing.Size(73, 28);
             this.lblParseTree.TabIndex = 0;
             this.lblParseTree.Text = "Parse tree";
             // 
@@ -166,13 +168,13 @@ namespace MiniLangCompiler
             // 
             this.tvParseTree.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tvParseTree.Font = new System.Drawing.Font("Consolas", 9F);
-            this.tvParseTree.Location = new System.Drawing.Point(0, 32);
+            this.tvParseTree.Location = new System.Drawing.Point(0, 0);
             this.tvParseTree.Name = "tvParseTree";
+            this.tvParseTree.Size = new System.Drawing.Size(452, 260);
             this.tvParseTree.TabIndex = 1;
             // 
             // lblParseResult
             // 
-            this.lblParseResult.AutoSize = false;
             this.lblParseResult.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblParseResult.Location = new System.Drawing.Point(0, 0);
             this.lblParseResult.Name = "lblParseResult";
@@ -187,15 +189,16 @@ namespace MiniLangCompiler
             this.rtbParseResult.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.rtbParseResult.Dock = System.Windows.Forms.DockStyle.Fill;
             this.rtbParseResult.Font = new System.Drawing.Font("Consolas", 10F);
-            this.rtbParseResult.Location = new System.Drawing.Point(0, 28);
+            this.rtbParseResult.Location = new System.Drawing.Point(0, 0);
             this.rtbParseResult.Name = "rtbParseResult";
             this.rtbParseResult.ReadOnly = true;
+            this.rtbParseResult.Size = new System.Drawing.Size(976, 142);
             this.rtbParseResult.TabIndex = 1;
             this.rtbParseResult.Text = "";
             // 
             // MainForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1000, 610);
             this.Controls.Add(this.splitRoot);
@@ -210,7 +213,6 @@ namespace MiniLangCompiler
             this.Load += new System.EventHandler(this.MainForm_Load);
             this.splitRoot.Panel1.ResumeLayout(false);
             this.splitRoot.Panel2.ResumeLayout(false);
-            this.splitRoot.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitRoot)).EndInit();
             this.splitRoot.ResumeLayout(false);
             this.splitLex.Panel1.ResumeLayout(false);
@@ -222,6 +224,7 @@ namespace MiniLangCompiler
             ((System.ComponentModel.ISupportInitialize)(this.dgvTokens)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
 
         #endregion

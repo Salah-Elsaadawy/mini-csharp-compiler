@@ -4,10 +4,6 @@ using MiniLangCompiler.Lexer;
 
 namespace MiniLangCompiler.Parser
 {
-    /// <summary>
-    /// Recursive predictive (LL) parser for MiniLang Phase 2.
-    /// Optional parse-tree capture uses WinForms <see cref="TreeNode"/> for GUI display.
-    /// </summary>
     public sealed class MiniLangParser
     {
         private readonly List<Token> _tokens;
@@ -26,38 +22,6 @@ namespace MiniLangCompiler.Parser
 
         public List<string> GetErrors() => new List<string>(_errors);
 
-        /// <summary>
-        /// Parses a full MiniLang program. Clears errors from any previous call.
-        /// </summary>
-        public bool Parse()
-        {
-            _buildTree = false;
-            _treeStack = null;
-            _parseTreeRoot = null;
-
-            _errors.Clear();
-            _index = 0;
-
-            if (_tokens.Count == 0)
-            {
-                _errors.Add("1:1 No tokens to parse.");
-                return false;
-            }
-
-            if (!Program())
-                return false;
-
-            if (Peek().Type != TokenType.EndOfFile)
-                return ReportUnexpectedAfterProgram(Peek());
-
-            return true;
-        }
-
-        /// <summary>
-        /// Parses the program and, on success, returns a parse tree rooted at <c>Program</c>.
-        /// On failure, <paramref name="parseTree"/> is null.
-        /// The returned node is a clone suitable for assigning to a <see cref="TreeView"/>.
-        /// </summary>
         public bool TryParseWithTree(out TreeNode parseTree)
         {
             parseTree = null;
@@ -90,9 +54,6 @@ namespace MiniLangCompiler.Parser
             return ok;
         }
 
-        /// <summary>
-        /// Detaches a deep clone of the internal tree for the UI and resets parser-only tree state.
-        /// </summary>
         private void FinishTreeBuild(bool ok, out TreeNode parseTree)
         {
             parseTree = null;
@@ -104,9 +65,6 @@ namespace MiniLangCompiler.Parser
             _parseTreeRoot = null;
         }
 
-        /// <summary>
-        /// Opens a non-terminal node: creates a child under the current production and makes it current.
-        /// </summary>
         private void TreeBegin(string nonTerminalName)
         {
             if (!_buildTree || _treeStack == null || _treeStack.Count == 0)
@@ -117,9 +75,6 @@ namespace MiniLangCompiler.Parser
             _treeStack.Push(node);
         }
 
-        /// <summary>
-        /// Closes the current non-terminal and returns to its parent in the tree stack.
-        /// </summary>
         private void TreeEnd()
         {
             if (!_buildTree || _treeStack == null)
@@ -128,9 +83,6 @@ namespace MiniLangCompiler.Parser
                 _treeStack.Pop();
         }
 
-        /// <summary>
-        /// Adds an explicit epsilon leaf for nullable productions.
-        /// </summary>
         private void TreeEpsilon()
         {
             if (!_buildTree || _treeStack == null || _treeStack.Count == 0)
@@ -138,9 +90,6 @@ namespace MiniLangCompiler.Parser
             _treeStack.Peek().Nodes.Add(new TreeNode("\u03B5"));
         }
 
-        /// <summary>
-        /// Records a matched token as a leaf under the current non-terminal (or under Program for top-level tokens).
-        /// </summary>
         private void AddLeafTerminal(Token t)
         {
             if (!_buildTree || _treeStack == null || _treeStack.Count == 0)
@@ -157,11 +106,7 @@ namespace MiniLangCompiler.Parser
             return lexeme.Replace("\\", "\\\\").Replace("\"", "\\\"");
         }
 
-        /// <summary>
-        /// Consumes the next token if it matches <paramref name="expected"/>; otherwise records an error.
-        /// When building a tree, each successful match adds a leaf <see cref="TreeNode"/>.
-        /// </summary>
-        public bool Match(TokenType expected)
+        private bool Match(TokenType expected)
         {
             Token next = Peek();
             if (next.Type == expected)
@@ -177,10 +122,6 @@ namespace MiniLangCompiler.Parser
             return false;
         }
 
-        /// <summary>
-        /// Program -&gt; StartKeyword OpenBrace StatementList CloseBrace
-        /// Tree: Program → [start] [{] [StatementList] [}]
-        /// </summary>
         private bool Program()
         {
             if (!Match(TokenType.Start))
